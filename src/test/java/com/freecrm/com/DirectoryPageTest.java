@@ -1,16 +1,15 @@
 package com.freecrm.com;
 
+import java.io.IOException;
+
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import com.orangeHRMpage.DirectoryPage;
-
-public class DirectoryPageTest extends BasePageTest {
+public class DirectoryPageTest extends TestBase {
 
 	@Test
-	public void directoryProvidesEmployeeSearch() {
-		DirectoryPage directoryPage = homePage.openDirectoryPage();
-		Assert.assertTrue(directoryPage.isEmployeeSearchAvailable(),
+	public void directoryProvidesEmployeeSearch() throws IOException {
+		Assert.assertTrue(loginToOrangeHrm().openDirectoryPage().isEmployeeSearchAvailable(),
 				"Directory should display the employee-name search");
 	}
 }

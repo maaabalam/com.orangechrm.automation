@@ -1,12 +1,12 @@
 package com.freecrm.com;
 
+import java.io.IOException;
+
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import com.orangeHRMpage.PIMPage;
-
-public class PIMPageTest extends BasePageTest {
+public class PIMPageTest extends TestBase {
 
 	@DataProvider(name = "employees")
 	public Object[][] employeeData() {
@@ -19,9 +19,9 @@ public class PIMPageTest extends BasePageTest {
 	}
 
 	@Test(dataProvider = "employees")
-	public void employeeCanBeAddedWithEmployeeId(String firstName, String lastName, String employeeId) {
-		PIMPage pimPage = homePage.openPIMPage();
-		Assert.assertTrue(pimPage.addEmployee(firstName, lastName, employeeId),
+	public void employeeCanBeAddedWithEmployeeId(String firstName, String lastName, String employeeId)
+			throws IOException {
+		Assert.assertTrue(loginToOrangeHrm().openPIMPage().addEmployee(firstName, lastName, employeeId),
 				"Adding an employee should open the Personal Details page");
 	}
 }

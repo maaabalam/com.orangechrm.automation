@@ -1,51 +1,33 @@
 package com.orangeHRMpage;
 
-import java.time.Duration;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import com.orangehrm.Driverutility.Base;
 
-public class PIMPage {
-	private final WebDriver driver;
-
-	@FindBy(xpath = "//ul[contains(@class, 'oxd-main-menu')]//span[normalize-space()='PIM']/parent::a")
-	private WebElement pimMenu;
-
-	@FindBy(linkText = "Add Employee")
-	private WebElement addEmployeeLink;
-
-	@FindBy(name = "firstName")
-	private WebElement firstNameInput;
-
-	@FindBy(name = "lastName")
-	private WebElement lastNameInput;
-
-	@FindBy(xpath = "(//div[@class='orangehrm-employee-form']//input[starts-with(@class,'oxd-input oxd-input')])[4]")
-	private WebElement employeeIdInput;
-
-	@FindBy(xpath = "//button[@type='submit']")
-	private WebElement submitButton;
+public class PIMPage extends Base {
+	private static final By PIM_MENU = By.xpath(
+			"//ul[contains(@class, 'oxd-main-menu')]//span[normalize-space()='PIM']/parent::a");
+	private static final By ADD_EMPLOYEE_LINK = By.linkText("Add Employee");
+	private static final By FIRST_NAME_INPUT = By.name("firstName");
+	private static final By LAST_NAME_INPUT = By.name("lastName");
+	private static final By EMPLOYEE_ID_INPUT = By.xpath(
+			"(//div[@class='orangehrm-employee-form']//input[starts-with(@class,'oxd-input oxd-input')])[4]");
+	private static final By SUBMIT_BUTTON = By.cssSelector("button[type='submit']");
+	private static final By PERSONAL_DETAILS_TITLE = By.xpath("//h6[normalize-space()='Personal Details']");
+	private static final By FORM_LOADER = By.cssSelector(".oxd-form-loader");
 
 	public PIMPage(WebDriver driver) {
-		this.driver = driver;
-		PageFactory.initElements(driver, this);
+		super(driver);
 	}
 
 	public boolean addEmployee(String firstName, String lastName, String employeeId) {
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-		wait.until(ExpectedConditions.elementToBeClickable(pimMenu)).click();
-		wait.until(ExpectedConditions.elementToBeClickable(addEmployeeLink)).click();
-		wait.until(ExpectedConditions.visibilityOf(firstNameInput)).sendKeys(firstName);
-		lastNameInput.sendKeys(lastName);
-		employeeIdInput.sendKeys(employeeId);
-		wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".oxd-form-loader")));
-		wait.until(ExpectedConditions.elementToBeClickable(submitButton)).click();
-		return wait.until(ExpectedConditions.visibilityOfElementLocated(
-				By.xpath("//h6[normalize-space()='Personal Details']"))).isDisplayed();
+		clickOn(PIM_MENU);
+		clickOn(ADD_EMPLOYEE_LINK);
+		enterText(FIRST_NAME_INPUT, firstName);
+		enterText(LAST_NAME_INPUT, lastName);
+		enterText(EMPLOYEE_ID_INPUT, employeeId);
+		waitUntilInvisible(FORM_LOADER);
+		clickOn(SUBMIT_BUTTON);
+		return isDisplayed(PERSONAL_DETAILS_TITLE);
 	}
 }

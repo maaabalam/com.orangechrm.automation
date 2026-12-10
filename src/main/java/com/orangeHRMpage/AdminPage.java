@@ -1,42 +1,25 @@
 package com.orangeHRMpage;
 
-import java.time.Duration;
-import java.util.List;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import com.orangehrm.Driverutility.Base;
 
-public class AdminPage {
-	private final WebDriver driver;
-
-	@FindBy(xpath = "//h5[normalize-space()='System Users']")
-	private WebElement systemUsersHeading;
-
-	@FindBy(xpath = "//label[normalize-space()='Username']/ancestor::div[contains(@class, 'oxd-input-group')]//input")
-	private WebElement usernameInput;
-
-	@FindBy(xpath = "//button[@type='submit']")
-	private WebElement searchButton;
+public class AdminPage extends Base {
+	private static final By SYSTEM_USERS_HEADING = By.xpath("//h5[normalize-space()='System Users']");
+	private static final By USERNAME_INPUT = By.xpath(
+			"//label[normalize-space()='Username']/ancestor::div[contains(@class, 'oxd-input-group')]//input");
+	private static final By SEARCH_BUTTON = By.cssSelector("button[type='submit']");
+	private static final By RESULT_ROWS = By.cssSelector(".oxd-table-card");
 
 	public AdminPage(WebDriver driver) {
-		this.driver = driver;
-		PageFactory.initElements(driver, this);
+		super(driver);
 	}
 
 	public boolean searchForUsername(String username) {
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-		wait.until(ExpectedConditions.visibilityOf(systemUsersHeading));
-		usernameInput.clear();
-		usernameInput.sendKeys(username);
-		searchButton.click();
-
-		List<WebElement> resultRows = wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(
-				By.cssSelector(".oxd-table-card")));
-		return resultRows.stream().anyMatch(row -> row.getText().contains(username));
+		isDisplayed(SYSTEM_USERS_HEADING);
+		clearText(USERNAME_INPUT);
+		enterText(USERNAME_INPUT, username);
+		clickOn(SEARCH_BUTTON);
+		return waitForText(RESULT_ROWS, username);
 	}
 }

@@ -1,16 +1,15 @@
 package com.freecrm.com;
 
+import java.io.IOException;
+
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import com.orangeHRMpage.RecruitmentPage;
-
-public class RecruitmentPageTest extends BasePageTest {
+public class RecruitmentPageTest extends TestBase {
 
 	@Test
-	public void recruitmentOpensCandidatesPage() {
-		RecruitmentPage recruitmentPage = homePage.openRecruitmentPage();
-		Assert.assertTrue(recruitmentPage.isCandidatesPageDisplayed(),
+	public void recruitmentOpensCandidatesPage() throws IOException {
+		Assert.assertTrue(loginToOrangeHrm().openRecruitmentPage().isCandidatesPageDisplayed(),
 				"Recruitment should open the Candidates page");
 	}
 }

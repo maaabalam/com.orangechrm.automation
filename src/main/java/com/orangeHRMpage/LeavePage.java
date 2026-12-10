@@ -1,24 +1,19 @@
 package com.orangeHRMpage;
 
-import java.time.Duration;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import com.orangehrm.Driverutility.Base;
 
-public class LeavePage {
-	private final WebDriver driver;
+public class LeavePage extends Base {
+	private static final By PAGE_TITLE = By.cssSelector(".oxd-topbar-header-title h6");
+	private static final By LEAVE_LIST_TITLE = By.xpath("//h5[normalize-space()='Leave List']");
 
 	public LeavePage(WebDriver driver) {
-		this.driver = driver;
+		super(driver);
 	}
 
 	public boolean isLeaveListDisplayed() {
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-		wait.until(ExpectedConditions.textToBePresentInElementLocated(
-				By.cssSelector(".oxd-topbar-header-title h6"), "Leave"));
-		return wait.until(ExpectedConditions.visibilityOfElementLocated(
-				By.xpath("//h5[normalize-space()='Leave List']"))).isDisplayed();
+		waitForText(PAGE_TITLE, "Leave");
+		return isDisplayed(LEAVE_LIST_TITLE);
 	}
 }

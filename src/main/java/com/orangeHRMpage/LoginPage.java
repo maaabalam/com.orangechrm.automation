@@ -1,51 +1,25 @@
 package com.orangeHRMpage;
 
-import java.io.IOException;
-import java.time.Duration;
-
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
 
 import com.orangehrm.Driverutility.Base;
-import com.orangehrm.utilities.PropertiesFileLoad;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+public class LoginPage extends Base {
+	private static final By USERNAME_INPUT = By.name("username");
+	private static final By PASSWORD_INPUT = By.name("password");
+	private static final By SUBMIT_BUTTON = By.cssSelector("button[type='submit']");
 
-public class LoginPage extends Base{
-	public String username;
-	public String passwordValue;
-	@FindBy(xpath="//input[@name='username']")
-	private WebElement uname;
-	
-	@FindBy(xpath="//input[@name='password']")
-	private WebElement password;
-	
-	@FindBy(xpath="//button[@type='submit']")
-	private WebElement submitButton;
-	
-	public LoginPage(){
-		if (driver == null) {
-			new Base().initialize();
-		}
-		PageFactory.initElements(driver, this);
+	public LoginPage(WebDriver driver, String url) {
+		super(driver);
+		maximizeWindow();
+		goToWebsite(url);
 	}
 	
-	public HomePage login() {
-		
-		try {
-			username = PropertiesFileLoad.getProperty("username");;
-			passwordValue = PropertiesFileLoad.getProperty("password");
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-		new WebDriverWait(driver, Duration.ofSeconds(30))
-				.until(ExpectedConditions.visibilityOf(uname));
-		uname.sendKeys(username);
-		password.sendKeys(passwordValue);
-		submitButton.click();
-		return new HomePage(driver);
+	public HomePage login(String username, String password) {
+		enterText(USERNAME_INPUT, username);
+		enterText(PASSWORD_INPUT, password);
+		clickOn(SUBMIT_BUTTON);
+		return new HomePage(getDriver());
 	}
 }
