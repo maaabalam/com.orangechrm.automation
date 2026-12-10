@@ -1,12 +1,12 @@
 package com.freecrm.com;
 
-import org.openqa.selenium.By;
 import org.testng.Assert;
-import org.testng.annotations.DataProvider;
+import org.testng.annotations.AfterClass;
 import org.testng.annotations.Test;
 
 import com.orangeHRMpage.HomePage;
 import com.orangeHRMpage.LoginPage;
+import com.orangehrm.Driverutility.Base;
 
 public class orangeTest {
 	HomePage homePage;
@@ -22,16 +22,11 @@ public class orangeTest {
 		Assert.assertTrue(homePage.VerifyLeftHandMenuPresent(), "The left-hand dashboard menu items do not match the expected OrangeHRM list");
 	}
 	
-	@DataProvider
-	public Object[][] getData() {
-		return new Object[][] {
-			{"Steve","Smith","21"}, {"Joe","Root","25"}, {"Virat","Kohli","18"}, {"MS","Dhoni","07"}
-		};
+	@AfterClass(alwaysRun = true)
+	public void closeBrowser() {
+		if (Base.driver != null) {
+			Base.driver.quit();
+			Base.driver = null;
+		}
 	}
-	
-	@Test(priority=3, dataProvider = "getData")
-	public void VerifyNewEmployeeCanBeAdded(String fname, String lname, String emplid) throws InterruptedException {
-		homePage.VerifyNewEmployeeCanBeAdded(fname, lname, emplid);
-	}
-
 }

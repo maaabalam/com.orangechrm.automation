@@ -4,11 +4,11 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -21,24 +21,6 @@ public class HomePage{
 	@FindBy(xpath="//ul[@class= 'oxd-main-menu']//span")
 	List<WebElement> sLeftHandMenus;
 	
-	@FindBy(xpath="//span[text()= 'PIM']/parent::a")
-	WebElement sPIMMenu;
-	
-	@FindBy(linkText="Add Employee")
-	WebElement addemployee;
-	
-	@FindBy(name="firstName")
-	WebElement fName;
-	
-	@FindBy(name="lastName")
-	WebElement lName;
-	
-	@FindBy(xpath="(//div[@class='orangehrm-employee-form']//input[starts-with(@class,'oxd-input oxd-input')])[4]")
-	WebElement emplId;
-	
-	@FindBy(xpath="//button[@type='submit']")
-	WebElement submitBtn;
-	
 	public HomePage(WebDriver driver){
 		this.driver = driver;
 		PageFactory.initElements(driver, this);
@@ -49,6 +31,53 @@ public class HomePage{
 				.until(ExpectedConditions.visibilityOf(sTitle))
 				.getText();
 		return title.equals("Dashboard");
+	}
+
+	public String openModule(String moduleName) {
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+		String previousTitle = wait.until(ExpectedConditions.visibilityOf(sTitle)).getText().trim();
+		if (previousTitle.equals(moduleName)) {
+			return previousTitle;
+		}
+		By moduleLink = By.xpath("//ul[contains(@class, 'oxd-main-menu')]//span[normalize-space()='"
+				+ moduleName + "']/parent::a");
+		wait.until(ExpectedConditions.elementToBeClickable(moduleLink)).click();
+
+		return wait.until(webDriver -> {
+			String title = webDriver.findElement(By.xpath("//div[@class='oxd-topbar-header-title']//h6"))
+					.getText().trim();
+			return !title.isEmpty() && !title.equals(previousTitle) ? title : null;
+		});
+	}
+
+	public AdminPage openAdminPage() {
+		openModule("Admin");
+		return new AdminPage(driver);
+	}
+
+	public PIMPage openPIMPage() {
+		openModule("PIM");
+		return new PIMPage(driver);
+	}
+
+	public RecruitmentPage openRecruitmentPage() {
+		openModule("Recruitment");
+		return new RecruitmentPage(driver);
+	}
+
+	public DirectoryPage openDirectoryPage() {
+		openModule("Directory");
+		return new DirectoryPage(driver);
+	}
+
+	public LeavePage openLeavePage() {
+		openModule("Leave");
+		return new LeavePage(driver);
+	}
+
+	public TimePage openTimePage() {
+		openModule("Time");
+		return new TimePage(driver);
 	}
 	
 	public boolean VerifyLeftHandMenuPresent() {
@@ -63,15 +92,4 @@ public class HomePage{
 		}
 		return sExpectedMenus.equals(sActualLeftHandMenusn);
 	}
-	
-	public void VerifyNewEmployeeCanBeAdded(String fname, String lname, String emplid) throws InterruptedException {
-		sPIMMenu.click();
-		addemployee.click();
-		fName.sendKeys(fname);
-		lName.sendKeys(lname);
-		emplId.sendKeys(emplid);
-		submitBtn.click();
-		Thread.sleep(10000);
-	}
-
 }

@@ -4,6 +4,12 @@
   <test name="Login">
     <classes>
       <class name="com.freecrm.com.orangeTest" />
+      <class name="com.freecrm.com.PIMPageTest" />
+      <class name="com.freecrm.com.AdminPageTest" />
+      <class name="com.freecrm.com.RecruitmentPageTest" />
+      <class name="com.freecrm.com.DirectoryPageTest" />
+      <class name="com.freecrm.com.LeavePageTest" />
+      <class name="com.freecrm.com.TimePageTest" />
     </classes>
   </test>
 </suite>
