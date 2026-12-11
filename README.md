@@ -37,7 +37,9 @@ Run the TestNG suite configured in `src/test/resources/testng.xml`:
 mvn clean test
 ```
 
-Surefire reports are generated under `target/surefire-reports`.
+Surefire reports are generated under `target/surefire-reports`. The TestNG listener also generates an Extent Spark HTML report at `target/extent-reports/ExtentReport.html`, including pass, fail, and skipped test outcomes.
+
+GitHub Actions runs this suite on pushes, pull requests, or manually from the Actions tab. The workflow uploads Surefire and Extent Reports as downloadable run artifacts.
 
 The PIM tests create employee records in the configured OrangeHRM environment. Use a test environment and unique employee data as appropriate. The Directory search test expects a seeded employee matching `aniket`.
 
