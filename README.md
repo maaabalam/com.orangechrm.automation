@@ -18,16 +18,18 @@ Update `src/test/resources/config.properties`:
 browser=chrome
 username=Admin
 password=********
-url=https://opensource-demo.orangehrmlive.com/
+QA.url=https://opensource-demo.orangehrmlive.com/
+Test.url=https://opensource-demo.orangehrmlive.com/
+Cert.url=https://opensource-demo.orangehrmlive.com/
 ```
 
-Supported browser values are `chrome`, `firefox`, and `edge`. Java system properties override values in the properties file; for example:
+Supported browser values are `chrome`, `firefox`, and `edge`. The environment selects the matching `<environment>.url` entry and defaults to `QA` (`QA.url`) when `-Denvironment` is not provided. Java system properties override values in the properties file; for example:
 
 ```shell
-mvn test -Dbrowser=firefox -Durl=https://opensource-demo.orangehrmlive.com/
+mvn test -Dbrowser=firefox -Denvironment=Test
 ```
 
-Use appropriate credentials for your environment. Do not commit private credentials.
+You can also override the selected environment URL directly with `-Durl=https://example.com`. Use appropriate credentials for your environment. Do not commit private credentials.
 
 ## Run the tests
 
