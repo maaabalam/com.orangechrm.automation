@@ -21,7 +21,7 @@ public abstract class TestBase {
 	}
 
 	protected HomePage loginToOrangeHrm() throws IOException {
-		return new LoginPage(driver, PropertiesFileLoad.getProperty("url")).login(
+		return new LoginPage(driver, PropertiesFileLoad.getEnvironmentUrl()).login(
 				PropertiesFileLoad.getProperty("username"), PropertiesFileLoad.getProperty("password"));
 	}
 
