@@ -12,7 +12,6 @@ public class LoginPage extends Base {
 
 	public LoginPage(WebDriver driver, String url) {
 		super(driver);
-		maximizeWindow();
 		goToWebsite(url);
 	}
 	

@@ -35,6 +35,7 @@ public abstract class Base{
 		case "chrome":
 			ChromeOptions options = new ChromeOptions();
 			options.addArguments("--lang=en-US");
+			options.addArguments("--window-size=1920,1080");
 			driver.set(new ChromeDriver(options));
 			wait = new WebDriverWait(driver.get(), Duration.ofSeconds(30));
 			break;

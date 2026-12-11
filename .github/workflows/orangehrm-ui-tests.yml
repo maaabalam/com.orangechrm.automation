@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     timeout-minutes: 30
 
     steps:
@@ -25,7 +25,7 @@ jobs:
           cache: maven
 
       - name: Run TestNG suite
-        run: xvfb-run -a mvn --batch-mode clean test -Dbrowser=chrome
+        run: mvn --batch-mode clean test -Dbrowser=chrome
 
       - name: Upload test reports
         if: always()
