@@ -12,4 +12,10 @@ public class LeavePageTest extends TestBase {
 		Assert.assertTrue(loginToOrangeHrm().openLeavePage().isLeaveListDisplayed(),
 				"Leave should open the Leave List page");
 	}
+
+	@Test
+	public void leaveListSearchDisplaysResultsTable() throws IOException {
+		Assert.assertTrue(loginToOrangeHrm().openLeavePage().searchLeaveListWithDefaultFilters(),
+				"Searching the Leave List should display the results table");
+	}
 }

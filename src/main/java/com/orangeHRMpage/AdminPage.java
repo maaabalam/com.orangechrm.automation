@@ -10,6 +10,7 @@ public class AdminPage extends Base {
 			"//label[normalize-space()='Username']/ancestor::div[contains(@class, 'oxd-input-group')]//input");
 	private static final By SEARCH_BUTTON = By.cssSelector("button[type='submit']");
 	private static final By RESULT_ROWS = By.cssSelector(".oxd-table-card");
+	private static final By NO_RECORDS_MESSAGE = By.xpath("//span[normalize-space()='No Records Found']");
 
 	public AdminPage(WebDriver driver) {
 		super(driver);
@@ -21,5 +22,13 @@ public class AdminPage extends Base {
 		enterText(USERNAME_INPUT, username);
 		clickOn(SEARCH_BUTTON);
 		return waitForText(RESULT_ROWS, username);
+	}
+
+	public boolean searchForUnknownUsername(String username) {
+		isDisplayed(SYSTEM_USERS_HEADING);
+		clearText(USERNAME_INPUT);
+		enterText(USERNAME_INPUT, username);
+		clickOn(SEARCH_BUTTON);
+		return isDisplayed(NO_RECORDS_MESSAGE);
 	}
 }

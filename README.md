@@ -39,7 +39,7 @@ mvn clean test
 
 Surefire reports are generated under `target/surefire-reports`.
 
-The PIM tests create employee records in the configured OrangeHRM environment. Use a test environment and unique employee data as appropriate.
+The PIM tests create employee records in the configured OrangeHRM environment. Use a test environment and unique employee data as appropriate. The Directory search test expects a seeded employee matching `aniket`.
 
 ## Framework layout
 
@@ -55,4 +55,4 @@ src/test/resources/testng.xml          TestNG suite
 
 `TestBase` starts and closes the configured ThreadLocal WebDriver around each test method. Each test explicitly chains its login through the shared helper; `LoginPage` handles site navigation and authentication. Page objects receive the active driver and use `Base` wrappers for Selenium interactions.
 
-Current page-specific tests cover the dashboard, PIM employee creation, Admin user search, Recruitment, Directory, Leave, and Time.
+Current page-specific end-to-end coverage includes dashboard widgets and navigation, positive and negative Admin user searches, PIM employee creation and lookup, Recruitment required-field validation, Directory employee search, Leave List search, and the Time employee-search form.

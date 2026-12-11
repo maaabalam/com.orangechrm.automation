@@ -12,4 +12,10 @@ public class RecruitmentPageTest extends TestBase {
 		Assert.assertTrue(loginToOrangeHrm().openRecruitmentPage().isCandidatesPageDisplayed(),
 				"Recruitment should open the Candidates page");
 	}
+
+	@Test
+	public void candidateFormRequiresMandatoryFields() throws IOException {
+		Assert.assertTrue(loginToOrangeHrm().openRecruitmentPage().candidateFormShowsRequiredValidation(),
+				"Submitting an empty candidate form should display required-field validation");
+	}
 }

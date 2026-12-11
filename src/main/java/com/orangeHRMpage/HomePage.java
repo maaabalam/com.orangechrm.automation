@@ -11,6 +11,7 @@ import com.orangehrm.Driverutility.Base;
 public class HomePage extends Base {
 	private static final By PAGE_TITLE = By.cssSelector(".oxd-topbar-header-title h6");
 	private static final By LEFT_MENU_ITEMS = By.cssSelector(".oxd-main-menu span");
+	private static final By DASHBOARD_WIDGET_TITLES = By.cssSelector(".orangehrm-dashboard-widget-name");
 	
 	public HomePage(WebDriver driver){
 		super(driver);
@@ -18,6 +19,11 @@ public class HomePage extends Base {
 	
 	public boolean isDashboardDisplayed() {
 		return getText(PAGE_TITLE).equals("Dashboard");
+	}
+
+	public boolean areDashboardWidgetsDisplayed() {
+		List<String> widgetTitles = getAllVisibleText(DASHBOARD_WIDGET_TITLES);
+		return widgetTitles.contains("Time at Work") && widgetTitles.contains("My Actions");
 	}
 
 	public String openModule(String moduleName) {

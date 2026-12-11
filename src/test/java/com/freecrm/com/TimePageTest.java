@@ -12,4 +12,10 @@ public class TimePageTest extends TestBase {
 		Assert.assertTrue(loginToOrangeHrm().openTimePage().isTimePageDisplayed(),
 				"Time module should be displayed");
 	}
+
+	@Test
+	public void timeModuleOffersEmployeeTimesheetSearch() throws IOException {
+		Assert.assertTrue(loginToOrangeHrm().openTimePage().isEmployeeTimesheetSearchAvailable(),
+				"Time should display the employee timesheet search");
+	}
 }

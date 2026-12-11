@@ -12,4 +12,10 @@ public class DirectoryPageTest extends TestBase {
 		Assert.assertTrue(loginToOrangeHrm().openDirectoryPage().isEmployeeSearchAvailable(),
 				"Directory should display the employee-name search");
 	}
+
+	@Test
+	public void directoryFindsNewlyAddedEmployee() throws IOException {
+		Assert.assertTrue(loginToOrangeHrm().openDirectoryPage().searchForEmployee("aniket"),
+				"Directory should return an employee matching the search");
+	}
 }
