@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Locale;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -74,7 +75,13 @@ public abstract class Base{
 	}
 
 	public void clearText(By locator) {
-		wait.until(ExpectedConditions.elementToBeClickable(locator)).clear();
+		WebElement element = wait.until(ExpectedConditions.elementToBeClickable(locator));
+		element.click();
+		element.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+		wait.until(driver -> {
+			String value = driver.findElement(locator).getDomProperty("value");
+			return value != null && value.isEmpty();
+		});
 	}
 
 	public void selectFromDropdown(By locator, String optionToSelect) {

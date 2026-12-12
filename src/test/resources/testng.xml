@@ -13,6 +13,7 @@
       <class name="com.freecrm.com.DirectoryPageTest" />
       <class name="com.freecrm.com.LeavePageTest" />
       <class name="com.freecrm.com.TimePageTest" />
+      <class name="com.freecrm.com.EmployeeIdValidatorTest" />
     </classes>
   </test>
 </suite>
