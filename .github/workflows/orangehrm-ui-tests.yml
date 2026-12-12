@@ -1,9 +1,27 @@
 name: OrangeHRM UI Tests
 
 on:
-  push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      environment:
+        description: OrangeHRM test environment
+        required: true
+        type: choice
+        default: QA
+        options:
+          - QA
+          - Test
+          - Cert
+      browser:
+        description: Browser for UI tests
+        required: true
+        type: choice
+        default: chrome
+        options:
+          - chrome
+          - firefox
+          - edge
 
 permissions:
   contents: read
@@ -25,7 +43,10 @@ jobs:
           cache: maven
 
       - name: Run TestNG suite
-        run: mvn --batch-mode clean test -Dbrowser=chrome
+        env:
+          ORANGEHRM_ENVIRONMENT: ${{ github.event.inputs.environment || 'QA' }}
+          ORANGEHRM_BROWSER: ${{ github.event.inputs.browser || 'chrome' }}
+        run: mvn --batch-mode clean test -Dbrowser=${{ env.ORANGEHRM_BROWSER }} -Denvironment=${{ env.ORANGEHRM_ENVIRONMENT }}
 
       - name: Upload test reports
         if: always()

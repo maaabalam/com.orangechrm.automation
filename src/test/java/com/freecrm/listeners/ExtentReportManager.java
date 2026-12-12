@@ -9,6 +9,7 @@ import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.aventstack.extentreports.reporter.configuration.Theme;
+import com.orangehrm.utilities.PropertiesFileLoad;
 
 public final class ExtentReportManager {
 	private static final Path REPORT_DIRECTORY = Paths.get("target", "extent-reports");
@@ -38,7 +39,7 @@ public final class ExtentReportManager {
 		reports = new ExtentReports();
 		reports.attachReporter(sparkReporter);
 		reports.setSystemInfo("Project", "OrangeHRM UI Automation");
-		reports.setSystemInfo("Environment", "QA");
+		reports.setSystemInfo("Environment", PropertiesFileLoad.getEnvironment());
 	}
 
 	public static ExtentTest createTest(String testName) {

@@ -3,30 +3,34 @@ package com.freecrm.com;
 import java.io.IOException;
 
 import org.testng.Assert;
-import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import com.orangeHRMpage.PIMPage;
 
 public class PIMPageTest extends TestBase {
-
-	@DataProvider(name = "employees")
-	public Object[][] employeeData() {
-		return new Object[][] {
-			{"Steve", "Smith", "21"},
-			{"Joe", "Root", "25"},
-			{"Virat", "Kohli", "18"},
-			{"MS", "Dhoni", "07"}
-		};
+	@Test
+	public void verifyEmployeeIsAddedSuccessfully() throws IOException {
+		String testMethodName = getCurrentTestMethodName();
+		PIMPage pimPage = loginToOrangeHrm().openPIMPage();
+		Assert.assertTrue(pimPage.deleteExistingEmployeeForTestCase(testMethodName),
+				"An existing employee with this ID should be deleted before adding");
+		Assert.assertTrue(pimPage.addEmployeeForTestCase(testMethodName),
+				"Adding an employee should display the successful-save confirmation");
+		Assert.assertTrue(pimPage.searchEmployeeByNameForTestCase(testMethodName),
+				"The employee should be findable in the Employee List by name");
 	}
 
-	@Test(dataProvider = "employees")
-	public void employeeCanBeAddedWithEmployeeId(String firstName, String lastName, String employeeId)
-			throws IOException {
+	@Test
+	public void verifyEmployeeIsDeletedSuccessfully() throws IOException {
+		String testMethodName = getCurrentTestMethodName();
 		PIMPage pimPage = loginToOrangeHrm().openPIMPage();
-		Assert.assertTrue(pimPage.addEmployee(firstName, lastName, employeeId),
-				"Adding an employee should open the Personal Details page");
-		Assert.assertTrue(pimPage.searchEmployeeByName(firstName + " " + lastName),
-				"The employee should be findable in the Employee List by name");
+		if (!pimPage.isEmployeePresentForTestCase(testMethodName)) {
+			Assert.assertTrue(pimPage.addEmployeeForTestCase(testMethodName),
+					"An employee must be created before the deletion test");
+		}
+		Assert.assertTrue(pimPage.deleteEmployeeForTestCase(testMethodName),
+				"Deleting an employee should display the successful-delete confirmation");
+		Assert.assertFalse(pimPage.isEmployeePresentForTestCase(testMethodName),
+				"The employee should no longer appear in the Employee List");
 	}
 }
